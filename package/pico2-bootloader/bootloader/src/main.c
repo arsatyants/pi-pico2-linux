@@ -28,7 +28,7 @@
 #endif
 
 #define LED_PIN			2
-#define RP2350_XIP_CSI_PIN	19
+#define RP2350_XIP_CSI_PIN	47
 
 #define PSRAM_LOCATION (0x11000000U)
 
@@ -86,6 +86,15 @@ int main(void) {
 	set_reset(RESETS_UART0, 0);
 
 	set_uart0_pinmux();
+
+	/* UART1 for the Linux ttyAMA1 console the kernel already probes at
+	 * 0x40078000 — bring it out of reset and mux GPIO4/GPIO5 onto it
+	 * (F2/UART, same slot UART0 uses on GPIO0/1). The kernel has no GPIO
+	 * driver (CONFIG_GPIOLIB=n) to do this pin routing itself, so it has
+	 * to happen here before Linux boots. */
+	set_reset(RESETS_UART1, 0);
+	set_pinfunc(4, GPIO_FUNC_UART); /* UART1 TX, header pin 7 */
+	set_pinfunc(5, GPIO_FUNC_UART); /* UART1 RX, header pin 29 */
 
 	set_config(LED_PIN, PADS_CLEAR);
 	set_pinfunc(LED_PIN, GPIO_FUNC_SIO);

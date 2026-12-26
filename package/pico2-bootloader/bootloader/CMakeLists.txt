@@ -26,7 +26,7 @@ endif()
 
 set(PICO_PLATFORM rp2350-riscv CACHE STRING "Pico Platform")
 
-set(PICO_BOARD sparkfun_promicro_rp2350 CACHE STRING "Board type")
+set(PICO_BOARD weact_studio_rp2350b_core CACHE STRING "Board type")
 
 # Pull in Raspberry Pi Pico SDK (must be before project)
 include(pico_sdk_import.cmake)
